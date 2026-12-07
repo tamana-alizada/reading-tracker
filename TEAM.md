@@ -68,7 +68,7 @@ Paste the output of `git shortlog -sn` here on the day of the defence.
 Neither name may be below 35 %.
 
 ```text
-<paste git shortlog -sn here>
+ 3  Tamana Alizada
 ```
 
 ## 4. Decisions
