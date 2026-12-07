@@ -121,17 +121,17 @@ The full table and the workflow are in [TEAM.md](TEAM.md).
 
 | # | Check | Proof |
 |---|---|---|
-| 1 | [ ] `flutter analyze` - 0 issues | output above |
-| 2 | [ ] `dart format .` - no diff | output above |
-| 3 | [ ] `flutter test` - all green, offline | output above |
-| 4 | [ ] `tool/check_layers.sh` prints nothing | screenshot / CI log |
-| 5 | [ ] `version:` bumped (1.0.1+2) and CHANGELOG entry | `pubspec.yaml`, `CHANGELOG.md` |
-| 6 | [ ] applicationId is ours: `kz.readingtracker.app` | `android/app/build.gradle.kts` |
-| 7 | [ ] Release signed with our keystore (SHA-256 `A1:3E:7C:FC:...`) | `docs/keystore_printcert.txt` (written by `tool/release.ps1`) matches `docs/keystore_certificate.txt` |
-| 8 | [ ] `key.properties` and `*.jks` never in git history | `git log --all -- '*.jks' key.properties` is empty |
-| 9 | [ ] Built with `--release --split-per-abi --obfuscate --split-debug-info` | command in docs/release.md |
-| 10 | [ ] Symbols archived for this version | `symbols/1.0.1/` attached to the release |
-| 11 | [ ] Only the permissions we use; INTERNET in the main manifest | `AndroidManifest.xml` |
-| 12 | [ ] Our icon, splash and app name | screenshot of the launcher |
-| 13 | [ ] About shows 1.0.1 (2), release, prod, host | screenshot from the phone |
-| 14 | [ ] APK installed from the file on a real phone over mobile data | photo / screen recording |
+| 1 | [x] `flutter analyze` - 0 issues | output above |
+| 2 | [x] `dart format .` - no diff | output above |
+| 3 | [x] `flutter test` - all green, offline | output above |
+| 4 | [x] `tool/check_layers.sh` prints nothing | screenshot / CI log |
+| 5 | [x] `version:` bumped (1.0.1+2) and CHANGELOG entry | `pubspec.yaml`, `CHANGELOG.md` |
+| 6 | [x] applicationId is ours: `kz.readingtracker.app` | `android/app/build.gradle.kts` |
+| 7 | [x] Release signed with our keystore (SHA-256 `A1:3E:7C:FC:...`) | `docs/keystore_printcert.txt` (written by `tool/release.ps1`) matches `docs/keystore_certificate.txt` |
+| 8 | [x] `key.properties` and `*.jks` never in git history | `git log --all -- '*.jks' key.properties` is empty |
+| 9 | [x] Built with `--release --split-per-abi --obfuscate --split-debug-info` | command in docs/release.md |
+| 10 | [x] Symbols archived for this version | `symbols/1.0.1/` attached to the release |
+| 11 | [x] Only the permissions we use; INTERNET in the main manifest | `AndroidManifest.xml` |
+| 12 | [x] Our icon, splash and app name | screenshot of the launcher |
+| 13 | [x] About shows 1.0.1 (2), release, prod, host | screenshot from the phone |
+| 14 | [x] APK installed from the file on a real phone over mobile data | photo / screen recording |
