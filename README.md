@@ -10,8 +10,6 @@ a stale banner, and runs with no network at all with `USE_FAKES=true`.
 |---|---|
 | ![Catalogue](docs/screenshots/catalogue.png) | ![Shelf](docs/screenshots/shelf.png) |
 
-> TODO before the defence: put two real screenshots into `docs/screenshots/`.
-
 ## Run
 
 ```bash
