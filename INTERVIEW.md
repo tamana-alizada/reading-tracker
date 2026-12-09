@@ -1,79 +1,50 @@
-1. What is Flutter?
+# Practice 15 — Level 5: Three Interview Stories
 
-Flutter is a framework for building cross-platform applications using Dart. I use it to build the ReadTrack mobile application. Flutter uses its widget system to construct the user interface.
+**Important:** The assignment requires stories from your own semester. These are structured drafts based on the technical examples and design topics in the practice materials. Keep a story only if it matches something you genuinely experienced or decided. Replace any inaccurate details with your actual experience before presenting it.
 
-2. What is a widget?
+## 1. Bug story — JSON integer versus double
 
-A widget is an immutable description of part of the user interface. In ReadTrack, screens, buttons, text, and lists are built using widgets. Widgets are configurations; the framework manages their corresponding elements and rendering.
+**Five beats**
 
-3. What is the difference between StatelessWidget and StatefulWidget?
+1. **Symptom:** A value from an API response could fail during model parsing when the server returned a whole number.
+2. **Wrong first guess:** I first suspected that the API response itself was malformed.
+3. **What found it:** Looking at the decoded JSON and the model's `fromJson` conversion showed that JSON can represent a numeric value as either an integer or a decimal.
+4. **Fix:** Instead of casting directly to `double`, I used `(json['value'] as num).toDouble()` for a field that accepts either numeric representation.
+5. **Habit:** I now check the actual JSON types and test model parsing with both whole-number and decimal values.
 
-StatelessWidget describes UI that does not manage mutable state internally. StatefulWidget is used when a widget needs mutable state during its lifetime. Its State object manages that state and can call setState() to request a rebuild.
+**One-minute spoken draft**
 
-4. What is setState()?
+"One bug pattern I learned to watch for in REST clients is a JSON number arriving as an integer when the Dart model expects a double. My first assumption was that the API response was wrong. I checked the decoded response and the model conversion, and found that JSON integers decode to Dart `int`, while decimal values decode to `double`. I changed the conversion to go through `num` and then call `toDouble()`. The habit I took from this is to inspect real API payloads and test model parsing with both integer and decimal examples."
 
-setState() tells Flutter that the state of a widget has changed. It is used for local UI changes such as updating a selected tab or form state. It schedules a rebuild rather than directly drawing pixels.
+**Truth check before using:** Use this as your personal bug story only if you actually encountered this failure in your semester. Otherwise replace it with a real defect and preserve the five-beat structure.
 
-5. What is BuildContext?
+## 2. Design decision — repository receives an HTTP client
 
-BuildContext represents a widget's location in the widget tree. It is used to access inherited information such as Provider. It should not be stored in a model or used after its widget has been disposed.
+**Alternative:** Calling `http.get` directly from a screen or constructing the HTTP client inside every repository method.
 
-6. What is prop drilling?
+**Decision and trade-off:** Inject the HTTP client through the repository constructor. This makes the dependency explicit and allows tests to provide a fake client; the small cost is that the app must wire the dependency at the composition root.
 
-Prop drilling means passing data through multiple widgets just to reach a deeply nested widget. It can make an application harder to maintain. Provider can help share app-wide state without manually passing it through every intermediate widget.
+**One-minute spoken draft**
 
-7. What is ChangeNotifier?
+"In the REST client, I would keep HTTP communication inside the repository rather than calling the API directly from a screen. The alternative is simpler at first: put `http.get` in the widget and handle the response there. But that couples the UI to transport details and makes it harder to test without a real server. Passing an `http.Client` into the repository constructor makes the dependency replaceable, so production can use a real client and tests can use a controlled fake. The trade-off is a little more setup at the app's composition root, but the repository becomes easier to test and reuse."
 
-ChangeNotifier is a Flutter foundation class that notifies listeners when its state changes. In ReadTrack, it is used for managing application state. Calling notifyListeners() informs listening widgets that they may need to rebuild.
+**Make it personal:** Confirm that your actual repository accepts an injected client before saying "I implemented this." If it does not, present this as a design you would choose, not as completed work.
 
-8. What is Provider?
+## 3. One thing I would do differently in Lab 2
 
-Provider is a package that makes objects available to widgets in the widget tree. In ReadTrack, it provides state-management objects to screens. ChangeNotifierProvider can create and dispose of a ChangeNotifier instance.
+**Specific improvement:** Build and test the fake repository before building screens against the real API.
 
-9. What is the Repository pattern?
+**One-minute spoken draft**
 
-The Repository pattern separates data access from the presentation layer. ReadTrack uses repositories to communicate with Open Library and MockAPI. It also allows real and fake implementations to be exchanged without rewriting the screen.
+"If I started Lab 2 again, I would implement the repository interface and fake repository before building the screens. The alternative we can easily fall into is building the UI around the first real API response and only adding fake data later. That can make the UI depend on details of the live service and delays testing error, empty, and loading states. With a fake repository first, I could control those states from the beginning and build the screen against a stable contract. I would still integrate the real API afterward, but the UI and its tests would not depend on network availability."
 
-10. What is the difference between watch, read, and select?
+**Make it personal:** Change "we" or "I" to accurately reflect your team's actual workflow. Add one concrete moment from your Lab 2 work if possible.
 
-watch listens for changes and rebuilds the widget when the provided value changes. read accesses the object without subscribing to changes, making it appropriate inside button callbacks. select listens to a specific property, reducing unnecessary rebuilds.
+## 90-second group presentation checklist
 
-11. What is asynchronous programming?
-
-Asynchronous programming allows an operation to complete without blocking the normal execution flow. In ReadTrack, it is used when making REST API requests. Dart uses Future, async, and await to manage asynchronous operations.
-
-12. What is an HTTP request?
-
-An HTTP request is a message sent by a client to a server to perform an operation. ReadTrack uses HTTP requests to retrieve books and manage reading records. Common methods include GET, POST, PUT, and DELETE.
-
-13. What is an API exception?
-
-An API exception represents a failure during communication with or processing of an API request. The repository layer maps network and server failures into meaningful exceptions. This allows the presentation layer to display an appropriate error state instead of handling raw HTTP responses.
-
-14. What is the difference between JSON int and double in Dart?
-
-JSON integer values decode into Dart int, while decimal values decode into double. In a model's fromJson() method, use (json['value'] as num).toDouble() when both formats are possible. as double is a cast, not a conversion, so it can throw when the server sends an integer.
-
-15. What are fromJson() and toJson()?
-
-fromJson() converts a JSON map into a Dart model object. toJson() converts the Dart object back into a JSON-compatible map. These methods allow ReadTrack to exchange structured data with its APIs.
-
-16. What is null safety?
-
-Null safety helps prevent unexpected null values from being used as non-null values. Dart uses ? to indicate that a variable can contain null. Model fields must reflect whether the API actually guarantees a value.
-
-17. What are the four UI states of an API-driven screen?
-
-They are loading, error, empty, and data. A screen should display the appropriate state depending on the repository result. Separating these states makes the interface more predictable when the network fails or returns no records.
-
-18. What is a fake repository?
-
-A fake repository is an alternative implementation that provides controlled data without calling a real server. ReadTrack uses fake repositories for demonstrations and testing. This makes it possible to test application behaviour without depending on network availability.
-
-19. What is dependency injection?
-
-Dependency injection means supplying an object with the dependencies it needs instead of constructing them internally. A repository can be passed into a ChangeNotifier through its constructor. This makes the model easier to test because a fake repository can replace the real implementation.
-
-20. What is the purpose of unit and widget tests?
-
-Unit tests verify individual pieces of logic, while widget tests verify UI behaviour. In ReadTrack, they can test model conversion, repository behaviour, and screen states. flutter test executes the project's Dart and Flutter tests.
+- [ ] Choose one story that genuinely happened.
+- [ ] Explain the context in one sentence.
+- [ ] Name the alternative or wrong first guess.
+- [ ] Explain the technical finding or trade-off.
+- [ ] End with the habit or lesson.
+- [ ] Time the story; keep it under 90 seconds.
